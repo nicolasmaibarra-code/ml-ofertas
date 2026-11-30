@@ -1,0 +1,20 @@
+# Secrets y datos locales
+.env
+data/
+*.duckdb
+*.duckdb.wal
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+
+# Logs
+logs/
+*.log
