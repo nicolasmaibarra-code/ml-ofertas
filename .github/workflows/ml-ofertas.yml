@@ -1,0 +1,56 @@
+# Opcional: correr ml-ofertas desde GitHub Actions en lugar del Programador de tareas.
+#
+# Para activarlo:
+#   1. Settings > Secrets and variables > Actions > Secrets: ML_CLIENT_ID, ML_CLIENT_SECRET,
+#      TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
+#   2. Settings > Secrets and variables > Actions > Variables: ML_OFERTAS_ENABLED = true
+# Sin esa variable el cron no hace nada, asi el repo no corre nada sin credenciales.
+#
+# El historial (DuckDB) se conserva entre corridas con actions/cache.
+name: ml-ofertas
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Imprimir alertas en vez de mandarlas"
+        type: boolean
+        default: true
+
+concurrency:
+  group: ml-ofertas
+  cancel-in-progress: false
+
+jobs:
+  run:
+    if: vars.ML_OFERTAS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install .
+      - name: Restaurar historial
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: ml-ofertas-data-${{ github.run_id }}
+          restore-keys: ml-ofertas-data-
+      - name: Correr
+        env:
+          ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
+          ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: ml-ofertas run ${{ inputs.dry_run && '--dry-run' || '' }}
+      - name: Guardar historial
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data
+          key: ml-ofertas-data-${{ github.run_id }}

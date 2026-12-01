@@ -1,0 +1,54 @@
+# Watchlist de ml-ofertas. Validala con: ml-ofertas validate-config
+#
+# Cada producto hereda `defaults` y puede sobreescribir cualquier valor.
+# Criterios disponibles: precio_max, pct_bajo_mediana, z_mad, percentil, any, all.
+
+ejecucion:
+  pausa_entre_requests_seg: 0.5   # respeta rate limits de la API
+  max_reintentos: 4               # ante 429 / 5xx, con backoff exponencial
+  db_path: data/historial.duckdb
+  log_path: logs/ml-ofertas.log
+
+defaults:
+  condicion: new
+  moneda: ARS
+  min_muestras: 8            # minimo de ofertas para criterios estadisticos
+  excluir_palabras: [funda, repuesto, caja vacia, usado]
+  reputacion_minima: null    # opcional, ej: "4_light_green"
+  max_productos_busqueda: 5  # cuantos productos de catalogo tomar de cada busqueda
+  redisparo_baja_pct: 0.05   # re-alertar un item solo si bajo mas de 5% desde la ultima alerta
+
+productos:
+  - nombre: iPhone 15 128GB
+    query: "iphone 15 128gb"
+    product_ids: []          # opcional: fijar IDs de catalogo y saltear la busqueda
+    criterio:
+      tipo: precio_max
+      valor: 900000
+
+  - nombre: Kindle Paperwhite
+    query: "kindle paperwhite 16gb"
+    criterio:
+      tipo: pct_bajo_mediana
+      valor: 0.25            # avisa si esta 25% o mas abajo de la mediana
+      referencia: historico  # "actual" = ofertas de esta corrida | "historico" = ventana de dias
+      ventana_dias: 30
+
+  - nombre: Monitor 27 4K
+    query: "monitor 27 4k"
+    criterio:
+      tipo: z_mad
+      valor: 2.5             # avisa si (mediana - precio) / (1.4826 * MAD) >= 2.5
+      referencia: historico
+      ventana_dias: 30
+
+  - nombre: Auriculares Sony WH-1000XM5
+    query: "sony wh-1000xm5"
+    criterio:
+      tipo: any              # combina reglas: any = alcanza con una, all = todas
+      reglas:
+        - tipo: percentil
+          valor: 5           # debajo del percentil 5 historico
+          ventana_dias: 60
+        - tipo: precio_max
+          valor: 450000

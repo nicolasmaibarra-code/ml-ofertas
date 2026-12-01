@@ -1,0 +1,9 @@
+{
+  "keywords": "iphone 15 128gb",
+  "paging": {"total": 3, "offset": 0, "limit": 5},
+  "results": [
+    {"id": "MLA27172677", "status": "active", "domain_id": "MLA-CELLPHONES", "name": "Apple iPhone 15 (128 GB) - Negro", "attributes": [], "pictures": []},
+    {"id": "MLA27172679", "status": "active", "domain_id": "MLA-CELLPHONES", "name": "Apple iPhone 15 (128 GB) - Azul", "attributes": [], "pictures": []},
+    {"id": "MLA99999999", "status": "inactive", "domain_id": "MLA-CELLPHONES", "name": "Apple iPhone 15 (128 GB) - Rosa", "attributes": [], "pictures": []}
+  ]
+}

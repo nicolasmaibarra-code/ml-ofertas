@@ -1,0 +1,8 @@
+{
+  "id": 101,
+  "nickname": "VENDEDOR_TEST",
+  "seller_reputation": {
+    "level_id": "5_green",
+    "power_seller_status": "platinum"
+  }
+}
