@@ -136,7 +136,9 @@ def main() -> None:
         # 1. Busqueda de catalogo (pagina 1 y 2 para ver paginacion)
         search = report(
             "products_search",
-            client.get(f"{API}/products/search", params={"site_id": "MLA", "q": args.query, "status": "active"}),
+            client.get(
+                f"{API}/products/search", params={"site_id": "MLA", "q": args.query, "status": "active"}
+            ),
         )
         report(
             "products_search_offset",
@@ -150,6 +152,7 @@ def main() -> None:
         print(f"\nproduct_ids encontrados: {product_ids[:10]}")
 
         item_ids: list[str] = []
+        seller_ids: list[int] = []
         for pid in product_ids[: args.max_products]:
             # 2. Detalle del producto
             report(f"product_{pid}", client.get(f"{API}/products/{pid}"))
@@ -158,6 +161,8 @@ def main() -> None:
             for it in first_list(items, "results"):
                 if isinstance(it, dict) and it.get("item_id"):
                     item_ids.append(it["item_id"])
+                if isinstance(it, dict) and it.get("seller_id"):
+                    seller_ids.append(it["seller_id"])
             # paginacion de ofertas
             report(
                 f"product_{pid}_items_offset",
@@ -165,7 +170,11 @@ def main() -> None:
                 max_lines=10,
             )
 
-        # 4. Endpoints que se esperan bloqueados: documentar
+        # 4. Datos publicos del vendedor (para el filtro de reputacion)
+        if seller_ids:
+            report(f"user_{seller_ids[0]}", client.get(f"{API}/users/{seller_ids[0]}"), max_lines=40)
+
+        # 5. Endpoints que se esperan bloqueados: documentar
         report("sites_search", client.get(f"{API}/sites/MLA/search", params={"q": args.query}), max_lines=20)
         if item_ids:
             report(f"item_{item_ids[0]}", client.get(f"{API}/items/{item_ids[0]}"), max_lines=20)

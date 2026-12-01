@@ -1,0 +1,63 @@
+{
+  "paging": {
+    "total": 4,
+    "offset": 2,
+    "limit": 2
+  },
+  "results": [
+    {
+      "item_id": "MLA1500000003",
+      "seller_id": 103,
+      "price": 850000,
+      "original_price": null,
+      "currency_id": "ARS",
+      "condition": "new",
+      "listing_type_id": "gold_special",
+      "official_store_id": null,
+      "category_id": "MLA1055",
+      "warranty": "Garantia del vendedor: 6 meses",
+      "shipping": {
+        "free_shipping": false,
+        "mode": "me2",
+        "logistic_type": "fulfillment",
+        "tags": []
+      },
+      "seller_address": {
+        "city": {
+          "name": "Palermo"
+        },
+        "state": {
+          "name": "Capital Federal"
+        }
+      },
+      "tags": []
+    },
+    {
+      "item_id": "MLA1500000004",
+      "seller_id": 104,
+      "price": 700000,
+      "original_price": null,
+      "currency_id": "ARS",
+      "condition": "used",
+      "listing_type_id": "gold_special",
+      "official_store_id": null,
+      "category_id": "MLA1055",
+      "warranty": "Garantia del vendedor: 6 meses",
+      "shipping": {
+        "free_shipping": true,
+        "mode": "me2",
+        "logistic_type": "fulfillment",
+        "tags": []
+      },
+      "seller_address": {
+        "city": {
+          "name": "Palermo"
+        },
+        "state": {
+          "name": "Capital Federal"
+        }
+      },
+      "tags": []
+    }
+  ]
+}
